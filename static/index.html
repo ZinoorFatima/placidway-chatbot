@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlacidWay Knowledge Assistant</title>
+  <meta name="description" content="Answers patient questions using only content from selected PlacidWay pages, with a source link for every answer.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">PW</div>
+        <div>
+          <h1>PlacidWay Knowledge Assistant</h1>
+          <p class="sub">Answers only from PlacidWay's own pages, with a link to every source.</p>
+        </div>
+      </div>
+      <button class="ghost" id="sourcesBtn" aria-expanded="false" aria-controls="sourcesPanel">Sources</button>
+    </header>
+
+    <section class="sources-panel" id="sourcesPanel" hidden>
+      <h2>What I know</h2>
+      <p class="muted">I only use these pages. If the answer isn't in them, I'll say so.</p>
+      <ul id="sourcesList"><li class="muted">Loading…</li></ul>
+      <p class="muted small" id="kbVersion"></p>
+    </section>
+
+    <main class="chat" id="chat" aria-live="polite">
+      <div class="msg bot intro">
+        <div class="bubble">
+          <p>Hi! I can answer questions about <strong>ITC Immunity Therapy Center</strong> in Tijuana, Mexico (its alternative cancer treatment packages, prices and videos) and <strong>alternative medicine prices abroad</strong>.</p>
+          <p>You can ask in English, Spanish, Arabic or other languages.</p>
+        </div>
+      </div>
+      <div class="suggestions" id="suggestions">
+        <button>How much does adenocarcinoma cancer treatment cost in Mexico?</button>
+        <button>What is included in the adrenal cancer treatment package?</button>
+        <button>Is ozone therapy cheaper in Turkey or Mexico?</button>
+        <button>¿Cuánto cuesta el tratamiento del cáncer anal en Tijuana?</button>
+      </div>
+    </main>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <textarea id="input" rows="1" maxlength="1000" placeholder="Ask about treatments, prices, packages…" dir="auto" aria-label="Your question"></textarea>
+      <button type="submit" id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg>
+      </button>
+    </form>
+    <footer class="foot">
+      Assessment prototype, not an official PlacidWay service. Information only, not medical advice.
+      <button class="linklike" id="newChat" type="button">New chat</button>
+    </footer>
+  </div>
+
+  <template id="leadTemplate">
+    <form class="lead">
+      <p class="lead-title">Get a free quote from PlacidWay</p>
+      <label>Name <input name="name" required maxlength="120" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>What would you like a quote for? <textarea name="message" rows="2" maxlength="2000" dir="auto"></textarea></label>
+      <label class="consent"><input type="checkbox" name="consent" required> I agree to be contacted by PlacidWay about my request.</label>
+      <div class="lead-actions">
+        <button type="submit">Send request</button>
+        <button type="button" class="ghost cancel">Not now</button>
+      </div>
+      <p class="lead-status muted small" role="status"></p>
+    </form>
+  </template>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

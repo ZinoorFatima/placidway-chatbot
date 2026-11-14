@@ -1,0 +1,7 @@
+tests
+scripts
+.github
+data/runtime
+*.md
+!README.md
+.env

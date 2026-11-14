@@ -1,0 +1,31 @@
+# Re-fetches the 7 PlacidWay pages weekly (or on demand) and commits
+# data/kb.json only if the content changed. The commit triggers a Vercel
+# redeploy, so the live bot picks up the new content automatically.
+name: Refresh content
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m app.ingest
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/kb.json; then
+            echo "No content changes."
+          else
+            git config user.name "content-refresh-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/kb.json
+            git commit -m "Refresh knowledge base from PlacidWay pages"
+            git push
+          fi
